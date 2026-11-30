@@ -1,0 +1,354 @@
+/* Page layout */
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #203630;
+  background: #edf4f1;
+  line-height: 1.5;
+
+  --green: #145c4d;
+  --dark-green: #10473c;
+  --light-green: #edf6f1;
+  --border: #c6d8cf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: clamp(12px, 4vw, 40px);
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 40px);
+  background: white;
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--green);
+  border-radius: 14px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--dark-green);
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+}
+
+h3 {
+  margin: 20px 0 8px;
+  font-size: 1.08rem;
+}
+
+main > h1 + p {
+  margin: 0;
+  color: #486056;
+  font-size: 1.05rem;
+}
+
+main > section {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+a {
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+
+/* Form fields and controls */
+fieldset {
+  min-width: 0;
+  margin: 16px 0;
+  padding: 8px 18px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+legend {
+  padding: 0 6px;
+  color: var(--dark-green);
+  font-weight: 700;
+}
+
+fieldset p {
+  margin: 12px 0;
+}
+
+label {
+  font-weight: 550;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  max-width: 34rem;
+  min-height: 44px;
+  margin-top: 5px;
+  padding: 8px 12px;
+  color: #203630;
+  background: white;
+  border: 1px solid #82998d;
+  border-radius: 6px;
+}
+
+input[type="number"] {
+  max-width: 12rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+  accent-color: var(--green);
+}
+
+button {
+  min-height: 44px;
+  padding: 9px 16px;
+  color: white;
+  background: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--dark-green);
+}
+
+:focus-visible {
+  outline: 3px solid #176eaa;
+  outline-offset: 3px;
+}
+
+/* County search and clinic cards */
+#county {
+  max-width: 24rem;
+}
+
+#clinic-count {
+  margin: 16px 0 8px;
+  color: #486056;
+  font-weight: 600;
+}
+
+main #clinic-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+
+main #clinic-list article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 16px;
+  background: #f6faf8;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+main #clinic-list article h3,
+main #clinic-list article p {
+  margin: 0;
+}
+
+#clinic-list a[href^="tel:"] {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+main #clinic-list button {
+  margin-top: auto;
+  color: var(--green);
+  background: white;
+  border-color: var(--green);
+}
+
+main #clinic-list button:hover {
+  background: var(--light-green);
+}
+
+/* Personalized call script and quote */
+main #call-script {
+  margin: 8px 0 18px;
+  padding: 16px 18px;
+  background: var(--light-green);
+  border-left: 4px solid var(--green);
+  border-radius: 0 6px 6px 0;
+  line-height: 1.65;
+}
+
+#visit-total {
+  color: var(--dark-green);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+#message:empty,
+#office-message:empty,
+#clinic-count:empty {
+  display: none;
+}
+
+/* Office comparison and FHIR record */
+main #fit-summary {
+  padding: 14px 16px;
+  background: #f1f4fa;
+  border-left: 4px solid #48678d;
+  border-radius: 0 6px 6px 0;
+  font-weight: 600;
+}
+
+#comparison {
+  overflow-x: auto;
+}
+
+#comparison table {
+  width: 100%;
+  margin: 14px 0 20px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+#comparison th,
+#comparison td {
+  min-width: 9rem;
+  padding: 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+#comparison thead th {
+  color: white;
+  background: var(--green);
+}
+
+#comparison tbody th {
+  color: var(--dark-green);
+  background: var(--light-green);
+}
+
+.session-note {
+  color: #486056;
+  font-size: 0.9rem;
+}
+
+details {
+  margin-top: 18px;
+}
+
+summary {
+  color: var(--green);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+pre {
+  max-width: 100%;
+  padding: 14px;
+  background: #f2f5f3;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+  body {
+    padding: 8px;
+  }
+
+  main {
+    padding: 16px;
+  }
+
+  fieldset {
+    padding: 6px 12px 12px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  #comparison th,
+  #comparison td {
+    min-width: 8rem;
+    padding: 8px;
+  }
+}
+
+/* Print just the title and the user's comparison */
+@media print {
+  body,
+  main {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    background: white;
+    border: 0;
+  }
+
+  main > :not(h1):not(#comparison),
+  #comparison details,
+  #print-plan,
+  .session-note {
+    display: none;
+  }
+
+  #comparison {
+    overflow: visible;
+  }
+
+  #comparison th,
+  #comparison td {
+    min-width: 0;
+    padding: 6px;
+    font-size: 10pt;
+  }
+
+  #comparison thead th {
+    color: black;
+    background: white;
+  }
+}

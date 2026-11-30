@@ -1,0 +1,158 @@
+<main>
+  <h1>My First Dental Visit</h1>
+  <p>Find a dental clinic, plan your call, and compare what each office tells you.</p>
+
+  <section>
+    <h2>Find a clinic to call</h2>
+
+    <label for="county">Which North Carolina county would you like to search?</label><br>
+    <select id="county">
+      <option value="">Choose your county</option>
+    </select>
+
+    <p id="clinic-count" role="status"></p>
+    <div id="clinic-list"></div>
+
+    <p>
+      <a
+        href="https://www.dph.ncdhhs.gov/programs/oral-health/services-individuals-and-families/safety-net-dental-clinics/safety-net-dental-clinic-locations"
+        target="_blank" rel="noopener">
+        Open the official NC dental clinic directory
+      </a>
+      for clinic websites and current contact information.
+      Call the clinic to confirm eligibility, ages served, and appointment availability.
+    </p>
+  </section>
+
+  <section>
+    <h2>Plan my call</h2>
+
+    <fieldset>
+      <legend>What matters to you?</legend>
+
+      <p>
+        <label for="budget">How much can you spend on the exam and X-rays?</label><br>
+        <input id="budget" type="number" min="0" step="0.01" placeholder="e.g., 120">
+      </p>
+
+      <p>
+        <label for="preferred-language">Which interpreter language do you need, if any?</label><br>
+        <input id="preferred-language" type="text" placeholder="e.g., Mandarin">
+      </p>
+
+      <p>
+        <label><input id="cost" type="checkbox"> Ask about the cost of the visit</label>
+      </p>
+      <p>
+        <label><input id="language" type="checkbox"> Ask about interpreter support</label>
+      </p>
+    </fieldset>
+
+    <h3>What to say when you call</h3>
+    <p id="call-script"></p>
+
+    <button id="create" type="button">Create my call worksheet</button>
+    <p id="message" role="status"></p>
+  </section>
+
+  <section id="worksheet" hidden>
+    <h2>My call worksheet</h2>
+
+    <p>
+      <label for="office-name">Which office are you calling?</label><br>
+      <input id="office-name" type="text" placeholder="Enter office name">
+    </p>
+
+    <fieldset id="cost-question" hidden>
+      <legend>What did the office quote?</legend>
+
+      <p>
+        <label for="exam-fee">First-visit price ($)</label><br>
+        <input id="exam-fee" type="number" min="0" step="0.01" placeholder="e.g., 75">
+      </p>
+
+      <p>
+        <label for="xray-status">Does that price include X-rays?</label><br>
+        <select id="xray-status">
+          <option value="unknown">Still need to ask</option>
+          <option value="included">Yes, included</option>
+          <option value="extra">No, there is an extra fee</option>
+        </select>
+      </p>
+
+      <p id="xray-fee-row" hidden>
+        <label for="xray-fee">Additional X-ray fee ($)</label><br>
+        <input id="xray-fee" type="number" min="0" step="0.01" placeholder="e.g., 60">
+      </p>
+
+      <p><strong>Estimated exam + X-rays:</strong> <output id="visit-total"></output></p>
+    </fieldset>
+
+    <fieldset id="language-question" hidden>
+      <legend>What did the office say about an interpreter?</legend>
+
+      <p>
+        <label for="support">Availability for the requested language</label><br>
+        <select id="support">
+          <option value="unknown">Awaiting confirmation</option>
+          <option value="yes">Yes, confirmed</option>
+          <option value="no">No, unavailable</option>
+        </select>
+      </p>
+
+      <p>
+        <label for="interpreter-answer">Any instructions or advance notice needed?</label><br>
+        <textarea id="interpreter-answer" rows="2"
+          placeholder="e.g., Request the interpreter two days before the visit"></textarea>
+      </p>
+    </fieldset>
+
+    <button id="add-office" type="button">Add office to comparison</button>
+    <p id="office-message" role="status"></p>
+  </section>
+
+  <section id="comparison" hidden>
+    <h2>Compare my options</h2>
+    <p id="fit-summary" role="status"></p>
+
+    <table>
+      <thead id="comparison-head"></thead>
+      <tbody id="comparison-body"></tbody>
+    </table>
+
+    <p>
+      <button id="print-plan" type="button">Print or save my comparison as PDF</button>
+    </p>
+    <p class="session-note">Refreshing clears your entries. You can keep a copy using the print button.</p>
+
+    <details>
+      <summary>View the latest office’s FHIR record</summary>
+      <pre id="fhir-preview"></pre>
+    </details>
+  </section>
+</main>
+
+<style>
+  #clinic-list article {
+    margin: 12px 0;
+    padding: 15px;
+    border: 1px solid #c4d7d0;
+    border-radius: 8px;
+  }
+  #clinic-list h3, #clinic-list p { margin: 0 0 8px; }
+  #call-script, #fit-summary {
+    background: #edf5f1;
+    border-left: 4px solid #126658;
+    padding: 12px 16px;
+  }
+  main > section { margin-top: 26px; }
+  a { color: #14594a; }
+  @media print {
+    body, main { background: white; margin: 0; padding: 0; border: 0; max-width: none; }
+    main > :not(h1):not(#comparison),
+    #comparison details, #print-plan, .session-note { display: none; }
+    #comparison { overflow: visible; }
+    th, td { min-width: 0; font-size: 10pt; }
+    thead th { color: black; background: white; }
+  }
+</style>
